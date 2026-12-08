@@ -44,16 +44,18 @@ class Hyprhaven < Formula
     error_log_path var/"log/hyprhaven.error.log"
   end
 
-  caveats <<~EOS
-    To run hyprhaven as a background service and start it at login:
-      brew services start hyprhaven
+  def caveats
+    <<~EOS
+      To run hyprhaven as a background service and start it at login:
+        brew services start hyprhaven
 
-    The service uses the default 15-minute interval. For custom flags, run
-    hyprhaven under your own supervisor instead.
+      The service uses the default 15-minute interval. For custom flags, run
+      hyprhaven under your own supervisor instead.
 
-    On Linux, hyprhaven needs a supported desktop session (GNOME, KDE, XFCE,
-    etc.). Wayland compositors need swaybg; i3 needs feh.
-  EOS
+      On Linux, hyprhaven needs a supported desktop session (GNOME, KDE, XFCE,
+      etc.). Wayland compositors need swaybg; i3 needs feh.
+    EOS
+  end
 
   test do
     assert_match "Usage: hyprhaven", shell_output("#{bin}/hyprhaven -h 2>&1")
